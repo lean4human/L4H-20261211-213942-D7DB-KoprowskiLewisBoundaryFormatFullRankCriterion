@@ -24,6 +24,30 @@
           "value": "本题询问能否通过缩并所得矩阵的满列秩，判定任意高维边界格式超矩阵的非退化性。"
         }
       },
+      "review": {
+        "boundary_cases": "Two contracted axes give four axes in total. Zero degrees give one dimensional axes with nonzero scalar choices for vectors in those axes. The row dimension is always at least the column dimension. Permuting axes permits any boundary axis to serve as rows and any remaining axis as columns.",
+        "correspondence": {
+          "conclusion": "For every allowed array, the geometric test passes if and only if every tuple of individually nonzero contraction vectors gives a matrix whose kernel on the column space is trivial.",
+          "correspondence": "The finite index functions enumerate the slots in the array with the usual shift from one based to zero based indices. The field map sends entries to the closure. The evaluation has one replacement test for each axis. The column space has the prescribed finite dimension, so a trivial kernel is equivalent to full column rank.",
+          "definitions": "The row degree is the sum of all remaining degrees. The retained column axis is arbitrary after numbering the axes. Contraction is a sum over the other axes in the algebraic closure, with one coefficient from each. Geometric nondegeneracy means that no tuple of individually nonzero vectors makes all single vector replacements vanish.",
+          "hypotheses": "The base field and its entries are arbitrary. There are at least two contracted axes, and every degree, including the column degree, is a nonnegative integer. Both the coefficient vectors and all vectors in the replacement test have coordinates in the algebraic closure.",
+          "reviewer": "site-review-wm4WsE8akcV1Kt4ZaDYQVE0k-QeTDNUpqMVKmEwKXwY",
+          "scope": "This formalizes the boundary format contraction question corresponding to the cited lemma. The source describes the broader question informally. The frozen formulation makes the choice of contractions and the geometric test explicit.",
+          "source_statement": "Section Five, Other Formats, page twenty-eight, asks whether Lemma Two dot Five has an analogue for higher dimensional hypermatrices. Pages two through five specify boundary format, the array convention, Cayley's second hyperdeterminant, and the three dimensional model for the question."
+        },
+        "dependencies": "The frozen target uses Mathlib fields, algebraic closure, the canonical field map, dependent finite index sets, finite sums and products, and coordinate replacement. The paper cites Aitken for the three dimensional criterion and Gelfand, Kapranov, and Zelevinsky for the geometric definition.",
+        "domains": "The entries are over an arbitrary field. Every evaluation and replacement occurs over its algebraic closure. Natural number degrees fix finite coordinate spaces for rows, columns, and all contracted axes.",
+        "evidence": {
+          "audit_sha256": "6106e25fabe48d11fba8ceaa2d8fcc8a544d4c3d3ba1b9e5c73620cc115d339c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0223dde21a24ecd25f73a876fd6e610c732847d5951eb7f7d357a452b838575e"
+        },
+        "nonvacuity": "Each axis has a first coordinate, which gives a nonzero unit vector, so the quantified tests have inputs. For the zero array the unit vectors give a degenerate tuple and a nontrivial column kernel. If all degrees vanish a nonzero scalar entry satisfies both tests.",
+        "preparer": "site-publication-f6702a6014350c02e48c49263d6cf168b39b3952",
+        "reviewer": "site-review-wm4WsE8akcV1Kt4ZaDYQVE0k-QeTDNUpqMVKmEwKXwY",
+        "source_sha256": "c6c5f2302d0ee6962de45e85ed94dc8b75e6d23a94c091a4bc103acc9d5b8c78",
+        "target_digest": "dda9e9ef1dd212b22b63325f341bd95b9f2faa4999f0fd47cb6ef08c060df45d"
+      },
       "source": {
         "authors": [
           "Brandon Koprowski",
@@ -35,7 +59,7 @@
         "revision": "f6702a6014350c02e48c49263d6cf168b39b3952",
         "sha256": "c6c5f2302d0ee6962de45e85ed94dc8b75e6d23a94c091a4bc103acc9d5b8c78"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dda9e9ef1dd212b22b63325f341bd95b9f2faa4999f0fd47cb6ef08c060df45d"
     }
   }

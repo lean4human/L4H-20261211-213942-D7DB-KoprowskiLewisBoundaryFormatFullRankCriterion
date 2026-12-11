@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be any field and let $K=\\overline{F}$ be its algebraic closure. Let $s\\ge 2$, and let $d,k_1,\\ldots,k_s$ be nonnegative integers. Write $R=d+\\sum_{i=1}^s k_i+1$ and $C=d+1$. Take any hypermatrix $A$ over $F$ of format $R\\times C\\times(k_1+1)\\times\\cdots\\times(k_s+1)$. The first axis is a boundary axis and the second is any chosen axis to retain as the matrix columns, with the axes numbered accordingly.",
+      "id": "boundary-format",
+      "lean_fragment": "  ∀ (F : Type*) [Field F] (s : ℕ), 2 ≤ s →\n    ∀ (columnDegree : ℕ) (degrees : Fin s → ℕ),\n      let K := AlgebraicClosure F\n      let Rows := Fin (columnDegree + Finset.sum (Finset.univ : Finset (Fin s)) degrees + 1)\n      let Columns := Fin (columnDegree + 1)\n      let Indices := (axis : Fin s) → Fin (degrees axis + 1)\n      let Coefficients := (axis : Fin s) → Fin (degrees axis + 1) → K\n      ∀ (entries : Rows → Columns → Indices → F),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For vectors $c_i\\in K^{k_i+1}$, form the $R\\times C$ matrix $M(c)$ over $K$ by contracting the last $s$ axes.\n$$\nM(c)_{ab}=\\sum_{j_1=1}^{k_1+1}\\cdots\\sum_{j_s=1}^{k_s+1}\n A_{abj_1\\ldots j_s}\\prod_{i=1}^s(c_i)_{j_i}.\n$$\nView the entries of $A$ in $K$ when taking these sums.",
+      "id": "matrix-contraction",
+      "lean_fragment": "        let contracted : Coefficients → Rows → Columns → K :=\n          fun coefficients row column =>\n            Finset.sum (Finset.univ : Finset Indices) fun indices =>\n              algebraMap F K (entries row column indices) *\n                Finset.prod (Finset.univ : Finset (Fin s)) fun axis =>\n                  coefficients axis (indices axis)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the geometric definition of Cayley’s second hyperdeterminant, $A$ is nondegenerate if there is no tuple $(x,y,c_1,\\ldots,c_s)$ of nonzero vectors, with $x\\in K^R$ and $y\\in K^C$, at which the multilinear form $x^{\\mathsf T}M(c)y$ vanishes on every replacement of any one vector by an arbitrary vector in its space. Write $\\mathrm{ND}(A)$ for this nondegeneracy condition.",
+      "id": "multilinear-evaluation",
+      "lean_fragment": "        let evaluate : (Rows → K) → (Columns → K) → Coefficients → K :=\n          fun rowVector columnVector coefficients =>\n            Finset.sum (Finset.univ : Finset Rows) fun row =>\n              Finset.sum (Finset.univ : Finset Columns) fun column =>\n                rowVector row * contracted coefficients row column * columnVector column",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the geometric definition of Cayley’s second hyperdeterminant, $A$ is nondegenerate if there is no tuple $(x,y,c_1,\\ldots,c_s)$ of nonzero vectors, with $x\\in K^R$ and $y\\in K^C$, at which the multilinear form $x^{\\mathsf T}M(c)y$ vanishes on every replacement of any one vector by an arbitrary vector in its space. Write $\\mathrm{ND}(A)$ for this nondegeneracy condition.",
+      "id": "geometric-nondegeneracy",
+      "lean_fragment": "        (¬ ∃ (rowVector : Rows → K) (columnVector : Columns → K)\n            (coefficients : Coefficients),\n          rowVector ≠ 0 ∧ columnVector ≠ 0 ∧ (∀ axis, coefficients axis ≠ 0) ∧\n          (∀ replacement : Rows → K, evaluate replacement columnVector coefficients = 0) ∧\n          (∀ replacement : Columns → K, evaluate rowVector replacement coefficients = 0) ∧\n          (∀ (axis : Fin s) (replacement : Fin (degrees axis + 1) → K),\n            evaluate rowVector columnVector (Function.update coefficients axis replacement) = 0)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does this higher-dimensional analogue of the three-dimensional slice criterion hold for every such $A$?\n$$\n\\mathrm{ND}(A)\\quad\\Longleftrightarrow\\quad\n\\forall (c_1,\\ldots,c_s)\\in\\prod_{i=1}^s\\bigl(K^{k_i+1}\\setminus\\{0\\}\\bigr),\\quad\n\\operatorname{rank}_K M(c)=C.\n$$",
+      "id": "full-column-rank-equivalence",
+      "lean_fragment": "            evaluate rowVector columnVector (Function.update coefficients axis replacement) = 0)) ↔\n        ∀ (coefficients : Coefficients), (∀ axis, coefficients axis ≠ 0) →\n          ∀ (columnVector : Columns → K),\n            (∀ row, Finset.sum (Finset.univ : Finset Columns) (fun column =>\n              contracted coefficients row column * columnVector column) = 0) →\n            columnVector = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f6702a6014350c02e48c49263d6cf168b39b3952",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition spells out boundary format, the contraction over the algebraic closure, and the geometric test by single vector replacements. It asks for equivalence with the assertion that every contraction by individually nonzero coefficient vectors has trivial column kernel.",
+      "credit": "Brandon Koprowski and Joel Brewster Lewis posed the higher dimensional question in their February 2026 preprint. Their three dimensional criterion cites C. Aitken. The geometric definition of the hyperdeterminant follows the reference to I. M. Gelfand, M. M. Kapranov, and A. V. Zelevinsky.",
+      "motivation": "The three dimensional slice criterion turns a question about a hyperdeterminant into a family of matrix rank tests. The authors ask whether the criterion extends to higher dimensional hypermatrices. The frozen question tests this in boundary format by retaining a row axis and a column axis and contracting each remaining axis.",
+      "statement": "For vectors $c_i\\in K^{k_i+1}$, form the $R\\times C$ matrix $M(c)$ over $K$ by contracting the last $s$ axes.\n$$\nM(c)_{ab}=\\sum_{j_1=1}^{k_1+1}\\cdots\\sum_{j_s=1}^{k_s+1}\n A_{abj_1\\ldots j_s}\\prod_{i=1}^s(c_i)_{j_i}.\n$$\nView the entries of $A$ in $K$ when taking these sums. In the geometric definition of Cayley’s second hyperdeterminant, $A$ is nondegenerate if there is no tuple $(x,y,c_1,\\ldots,c_s)$ of nonzero vectors, with $x\\in K^R$ and $y\\in K^C$, at which the multilinear form $x^{\\mathsf T}M(c)y$ vanishes on every replacement of any one vector by an arbitrary vector in its space. Write $\\mathrm{ND}(A)$ for this nondegeneracy condition.\n\nDoes this higher-dimensional analogue of the three-dimensional slice criterion hold for every such $A$?\n$$\n\\mathrm{ND}(A)\\quad\\Longleftrightarrow\\quad\n\\forall (c_1,\\ldots,c_s)\\in\\prod_{i=1}^s\\bigl(K^{k_i+1}\\setminus\\{0\\}\\bigr),\\quad\n\\operatorname{rank}_K M(c)=C.\n$$",
+      "title": "Full-rank criterion for higher-dimensional boundary-format hypermatrices"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确写出边界格式、代数闭包上的缩并以及逐一替换向量的几何非退化条件，并询问该条件是否等价于对每组逐轴非零系数所得矩阵的列核均只有零向量。",
+      "credit": "Brandon Koprowski 与 Joel Brewster Lewis 在二〇二六年二月的预印本中提出高维推广问题。三维切片判据引自 C. Aitken。超行列式的几何定义依照原文引用的 I. M. Gelfand、M. M. Kapranov 与 A. V. Zelevinsky。",
+      "motivation": "三维切片判据把超行列式的非退化性化为一族矩阵的满秩检验。原作者询问这个判据能否推广到高维。冻结题面在边界格式中保留行轴和列轴，并逐个缩并其余各轴，以给出可检验的具体问法。",
+      "statement": "给定向量 $c_i\\in K^{k_i+1}$，沿最后 $s$ 个轴缩并，得到 $K$ 上的 $R\\times C$ 矩阵 $M(c)$。\n$$\nM(c)_{ab}=\\sum_{j_1=1}^{k_1+1}\\cdots\\sum_{j_s=1}^{k_s+1}\n A_{abj_1\\ldots j_s}\\prod_{i=1}^s(c_i)_{j_i}.\n$$\n求和时将 $A$ 的各条目视为 $K$ 中的元素。按凯莱第二超行列式的几何定义，若不存在由非零向量组成的元组 $(x,y,c_1,\\ldots,c_s)$，其中 $x\\in K^R$ 且 $y\\in K^C$，使得把其中任意一个向量换成其所在空间的任意向量时，多重线性型 $x^{\\mathsf T}M(c)y$ 总为零，则称 $A$ 非退化，记作 $\\mathrm{ND}(A)$。\n\n对每个这样的 $A$，以下三维切片判据的高维推广是否成立？\n$$\n\\mathrm{ND}(A)\\quad\\Longleftrightarrow\\quad\n\\forall (c_1,\\ldots,c_s)\\in\\prod_{i=1}^s\\bigl(K^{k_i+1}\\setminus\\{0\\}\\bigr),\\quad\n\\operatorname{rank}_K M(c)=C.\n$$",
+      "title": "高维边界格式超矩阵的满秩判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213942-D7DB-KoprowskiLewisBoundaryFormatFullRankCriterion",
+  "review_scope": {
+    "boundary_cases": "Two contracted axes give four axes in total. Zero degrees give one dimensional axes with nonzero scalar choices for vectors in those axes. The row dimension is always at least the column dimension. Permuting axes permits any boundary axis to serve as rows and any remaining axis as columns.",
+    "correspondence": {
+      "conclusion": "For every allowed array, the geometric test passes if and only if every tuple of individually nonzero contraction vectors gives a matrix whose kernel on the column space is trivial.",
+      "correspondence": "The finite index functions enumerate the slots in the array with the usual shift from one based to zero based indices. The field map sends entries to the closure. The evaluation has one replacement test for each axis. The column space has the prescribed finite dimension, so a trivial kernel is equivalent to full column rank.",
+      "definitions": "The row degree is the sum of all remaining degrees. The retained column axis is arbitrary after numbering the axes. Contraction is a sum over the other axes in the algebraic closure, with one coefficient from each. Geometric nondegeneracy means that no tuple of individually nonzero vectors makes all single vector replacements vanish.",
+      "hypotheses": "The base field and its entries are arbitrary. There are at least two contracted axes, and every degree, including the column degree, is a nonnegative integer. Both the coefficient vectors and all vectors in the replacement test have coordinates in the algebraic closure.",
+      "reviewer": "site-review-wm4WsE8akcV1Kt4ZaDYQVE0k-QeTDNUpqMVKmEwKXwY",
+      "scope": "This formalizes the boundary format contraction question corresponding to the cited lemma. The source describes the broader question informally. The frozen formulation makes the choice of contractions and the geometric test explicit.",
+      "source_statement": "Section Five, Other Formats, page twenty-eight, asks whether Lemma Two dot Five has an analogue for higher dimensional hypermatrices. Pages two through five specify boundary format, the array convention, Cayley's second hyperdeterminant, and the three dimensional model for the question."
+    },
+    "dependencies": "The frozen target uses Mathlib fields, algebraic closure, the canonical field map, dependent finite index sets, finite sums and products, and coordinate replacement. The paper cites Aitken for the three dimensional criterion and Gelfand, Kapranov, and Zelevinsky for the geometric definition.",
+    "domains": "The entries are over an arbitrary field. Every evaluation and replacement occurs over its algebraic closure. Natural number degrees fix finite coordinate spaces for rows, columns, and all contracted axes.",
+    "nonvacuity": "Each axis has a first coordinate, which gives a nonzero unit vector, so the quantified tests have inputs. For the zero array the unit vectors give a degenerate tuple and a nontrivial column kernel. If all degrees vanish a nonzero scalar entry satisfies both tests.",
+    "preparer": "site-publication-f6702a6014350c02e48c49263d6cf168b39b3952",
+    "reviewer": "site-review-wm4WsE8akcV1Kt4ZaDYQVE0k-QeTDNUpqMVKmEwKXwY",
+    "source_sha256": "c6c5f2302d0ee6962de45e85ed94dc8b75e6d23a94c091a4bc103acc9d5b8c78",
+    "target_digest": "dda9e9ef1dd212b22b63325f341bd95b9f2faa4999f0fd47cb6ef08c060df45d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brandon Koprowski",
+      "Joel Brewster Lewis"
+    ],
+    "locator": "Section Five, Other Formats subsection, page twenty-eight, the question about the higher-dimensional analogue of the slice-rank lemma.",
+    "path": "README.md",
+    "prior_credit": "Koprowski and Lewis asked for the higher-dimensional analogue. Their three-dimensional slice-rank lemma is attributed to C. Aitken. The geometric definition of the hyperdeterminant is due to I. M. Gelfand, M. M. Kapranov, and A. V. Zelevinsky.",
+    "revision": "f6702a6014350c02e48c49263d6cf168b39b3952",
+    "sha256": "c6c5f2302d0ee6962de45e85ed94dc8b75e6d23a94c091a4bc103acc9d5b8c78"
+  },
+  "source_digest": "c6c5f2302d0ee6962de45e85ed94dc8b75e6d23a94c091a4bc103acc9d5b8c78",
+  "sources": {
+    "README.md": {
+      "sha256": "c6c5f2302d0ee6962de45e85ed94dc8b75e6d23a94c091a4bc103acc9d5b8c78"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] (s : ℕ), 2 ≤ s →\n    ∀ (columnDegree : ℕ) (degrees : Fin s → ℕ),\n      let K := AlgebraicClosure F\n      let Rows := Fin (columnDegree + Finset.sum (Finset.univ : Finset (Fin s)) degrees + 1)\n      let Columns := Fin (columnDegree + 1)\n      let Indices := (axis : Fin s) → Fin (degrees axis + 1)\n      let Coefficients := (axis : Fin s) → Fin (degrees axis + 1) → K\n      ∀ (entries : Rows → Columns → Indices → F),\n        let contracted : Coefficients → Rows → Columns → K :=\n          fun coefficients row column =>\n            Finset.sum (Finset.univ : Finset Indices) fun indices =>\n              algebraMap F K (entries row column indices) *\n                Finset.prod (Finset.univ : Finset (Fin s)) fun axis =>\n                  coefficients axis (indices axis)\n        let evaluate : (Rows → K) → (Columns → K) → Coefficients → K :=\n          fun rowVector columnVector coefficients =>\n            Finset.sum (Finset.univ : Finset Rows) fun row =>\n              Finset.sum (Finset.univ : Finset Columns) fun column =>\n                rowVector row * contracted coefficients row column * columnVector column\n        (¬ ∃ (rowVector : Rows → K) (columnVector : Columns → K)\n            (coefficients : Coefficients),\n          rowVector ≠ 0 ∧ columnVector ≠ 0 ∧ (∀ axis, coefficients axis ≠ 0) ∧\n          (∀ replacement : Rows → K, evaluate replacement columnVector coefficients = 0) ∧\n          (∀ replacement : Columns → K, evaluate rowVector replacement coefficients = 0) ∧\n          (∀ (axis : Fin s) (replacement : Fin (degrees axis + 1) → K),\n            evaluate rowVector columnVector (Function.update coefficients axis replacement) = 0)) ↔\n        ∀ (coefficients : Coefficients), (∀ axis, coefficients axis ≠ 0) →\n          ∀ (columnVector : Columns → K),\n            (∀ row, Finset.sum (Finset.univ : Finset Columns) (fun column =>\n              contracted coefficients row column * columnVector column) = 0) →\n            columnVector = 0\n",
+    "state": "preparing",
+    "target_digest": "dda9e9ef1dd212b22b63325f341bd95b9f2faa4999f0fd47cb6ef08c060df45d"
+  },
+  "target_id": "proposition"
+}

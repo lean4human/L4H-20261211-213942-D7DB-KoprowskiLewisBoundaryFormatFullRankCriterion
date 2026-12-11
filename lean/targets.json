@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213942-D7DB-KoprowskiLewisBoundaryFormatFullRankCriterion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For vectors $c_i\\in K^{k_i+1}$, form the $R\\times C$ matrix $M(c)$ over $K$ by contracting the last $s$ axes.\n$$\nM(c)_{ab}=\\sum_{j_1=1}^{k_1+1}\\cdots\\sum_{j_s=1}^{k_s+1}\n A_{abj_1\\ldots j_s}\\prod_{i=1}^s(c_i)_{j_i}.\n$$\nView the entries of $A$ in $K$ when taking these sums. In the geometric definition of Cayley’s second hyperdeterminant, $A$ is nondegenerate if there is no tuple $(x,y,c_1,\\ldots,c_s)$ of nonzero vectors, with $x\\in K^R$ and $y\\in K^C$, at which the multilinear form $x^{\\mathsf T}M(c)y$ vanishes on every replacement of any one vector by an arbitrary vector in its space. Write $\\mathrm{ND}(A)$ for this nondegeneracy condition.\n\nDoes this higher-dimensional analogue of the three-dimensional slice criterion hold for every such $A$?\n$$\n\\mathrm{ND}(A)\\quad\\Longleftrightarrow\\quad\n\\forall (c_1,\\ldots,c_s)\\in\\prod_{i=1}^s\\bigl(K^{k_i+1}\\setminus\\{0\\}\\bigr),\\quad\n\\operatorname{rank}_K M(c)=C.\n$$",
+          "title": "Full-rank criterion for higher-dimensional boundary-format hypermatrices",
+          "value": "The question asks whether nondegeneracy in every higher-dimensional boundary format can be tested by full column rank of matrices obtained by contraction."
+        },
+        "zh": {
+          "statement": "给定向量 $c_i\\in K^{k_i+1}$，沿最后 $s$ 个轴缩并，得到 $K$ 上的 $R\\times C$ 矩阵 $M(c)$。\n$$\nM(c)_{ab}=\\sum_{j_1=1}^{k_1+1}\\cdots\\sum_{j_s=1}^{k_s+1}\n A_{abj_1\\ldots j_s}\\prod_{i=1}^s(c_i)_{j_i}.\n$$\n求和时将 $A$ 的各条目视为 $K$ 中的元素。按凯莱第二超行列式的几何定义，若不存在由非零向量组成的元组 $(x,y,c_1,\\ldots,c_s)$，其中 $x\\in K^R$ 且 $y\\in K^C$，使得把其中任意一个向量换成其所在空间的任意向量时，多重线性型 $x^{\\mathsf T}M(c)y$ 总为零，则称 $A$ 非退化，记作 $\\mathrm{ND}(A)$。\n\n对每个这样的 $A$，以下三维切片判据的高维推广是否成立？\n$$\n\\mathrm{ND}(A)\\quad\\Longleftrightarrow\\quad\n\\forall (c_1,\\ldots,c_s)\\in\\prod_{i=1}^s\\bigl(K^{k_i+1}\\setminus\\{0\\}\\bigr),\\quad\n\\operatorname{rank}_K M(c)=C.\n$$",
+          "title": "高维边界格式超矩阵的满秩判据",
+          "value": "本题询问能否通过缩并所得矩阵的满列秩，判定任意高维边界格式超矩阵的非退化性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brandon Koprowski",
+          "Joel Brewster Lewis"
+        ],
+        "locator": "Section Five, Other Formats subsection, page twenty-eight, the question about the higher-dimensional analogue of the slice-rank lemma.",
+        "path": "README.md",
+        "prior_credit": "Koprowski and Lewis asked for the higher-dimensional analogue. Their three-dimensional slice-rank lemma is attributed to C. Aitken. The geometric definition of the hyperdeterminant is due to I. M. Gelfand, M. M. Kapranov, and A. V. Zelevinsky.",
+        "revision": "f6702a6014350c02e48c49263d6cf168b39b3952",
+        "sha256": "c6c5f2302d0ee6962de45e85ed94dc8b75e6d23a94c091a4bc103acc9d5b8c78"
+      },
+      "state": "preparing",
+      "target_digest": "dda9e9ef1dd212b22b63325f341bd95b9f2faa4999f0fd47cb6ef08c060df45d"
+    }
+  }
 }

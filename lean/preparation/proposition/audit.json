@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero degree gives one coordinate. Even when all degrees are zero, both retained axes and every contracted axis have one coordinate.",
+      "clause": "boundary-format",
+      "conclusion": "The definitions give the exact row, column, and contracted sizes used by the whole equivalence. Fixing the row axis by numbering represents the boundary condition.",
+      "definitions": "The row degree adds the column degree and all contraction degrees. Each axis length adds one to its degree, and the dependent index type supplies one coordinate per contracted axis.",
+      "dependencies": "The field structure gives the algebraic closure and its scalar map. The natural numbers and finite index sets give dimensions and indexing.",
+      "hypotheses": "The lower bound on the number of contracted axes gives at least four axes in total. The base entries are unrestricted elements of the field, and the degrees are nonnegative.",
+      "nonvacuity": "For each allowed format a constant zero array exists, and the first coordinate of each axis also allows arrays with a nonzero entry.",
+      "quantifiers": "The target quantifies a field, the number of contracted axes, the column degree, a natural degree for each contracted axis, and every array of the resulting shape.",
+      "scope_and_credit": "Boundary format is defined on page two, and Definition Two dot One on page three gives arrays over a field. The scope of the new question is on page twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A contracted axis of length one contributes one index and one scalar factor. The coordinate shift between the manuscript and Lean preserves this case.",
+      "clause": "matrix-contraction",
+      "conclusion": "The finite sum gives precisely the stated matrix entry. The dependent finite index type enumerates the same tuples as the displayed iterated sum.",
+      "definitions": "Each summand is the lifted array entry times the product of one coefficient from each contracted axis, with row and column coordinates held fixed.",
+      "dependencies": "The canonical scalar map lifts the entries. The finite sum and product use the finite axis and index types supplied by the format.",
+      "hypotheses": "The coefficients are closure valued vectors of the specified lengths. The contraction itself is defined for arbitrary coefficients, and the rank test later requires each vector to be nonzero.",
+      "nonvacuity": "The index set contains the all first coordinate tuple. Coordinate unit vectors in the coefficient spaces select a slice and illustrate the contraction on admissible vectors.",
+      "quantifiers": "The construction is defined for every coefficient family and each row and column. Its sum ranges over the full product of the contracted index sets.",
+      "scope_and_credit": "Definition Two dot One covers slices, and Lemma Two dot Five supplies the three dimensional linear combination. This clause gives the multi-axis operation used in the frozen analogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either retained dimension is one, its sum still includes its sole coordinate. Evaluation is defined on arbitrary vectors, including zero.",
+      "clause": "multilinear-evaluation",
+      "conclusion": "The resulting single scalar is the value of the multilinear form used in all of the replacement tests of geometric nondegeneracy.",
+      "definitions": "The summand multiplies the row coordinate, the contracted matrix entry, and the column coordinate. The transpose expression in the manuscript denotes that same bilinear pairing after contraction.",
+      "dependencies": "The row and column sums depend on the contracted matrix and finite coordinate sets. Multiplication and addition take place in the closure field.",
+      "hypotheses": "All vector coordinates and matrix entries are elements of the algebraic closure after the original entries are mapped there.",
+      "nonvacuity": "Row and column unit vectors extract a designated entry of the contracted matrix, so the evaluation ranges over the actual matrix pairing.",
+      "quantifiers": "The evaluation takes a row vector, a column vector, and a coefficient family, and sums over every row and every column.",
+      "scope_and_credit": "The geometry refers to the definition cited on page four. The frozen manuscript spells out the form for the format and contractions asked about.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An axis of length one uses scalar coordinates and still has a full replacement test. No positive degree or restriction on characteristic is introduced.",
+      "clause": "geometric-nondegeneracy",
+      "conclusion": "Negating the existence of a tuple passing every vanishing test yields geometric nondegeneracy, the left side of the claimed equivalence.",
+      "definitions": "The row replacement, column replacement, and dependent function update each change precisely one vector while retaining the other vectors in the evaluation.",
+      "dependencies": "The three replacement expressions use the same multilinear evaluation. The dependent update uses the selected axis and its own coordinate type.",
+      "hypotheses": "Both retained vectors must be nonzero and every contracted vector must be nonzero. The replacing vectors are arbitrary and may be zero.",
+      "nonvacuity": "Every vector space contains a nonzero coordinate vector. For the zero array all replacements vanish at a tuple of these vectors.",
+      "quantifiers": "The negated existence quantifier ranges over the entire tuple. Within it, each separate axis has a universal test over all replacements in its own vector space.",
+      "scope_and_credit": "The paper identifies nondegeneracy with nonvanishing of Cayley's second hyperdeterminant on pages two and four. Page four cites Gelfand, Kapranov, and Zelevinsky for the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the column dimension is one, the kernel test asks that the contracted column be nonzero. All allowed fields and zero degrees remain covered.",
+      "clause": "full-column-rank-equivalence",
+      "conclusion": "The biconditional preserves both directions between geometric nondegeneracy and full column rank for every allowed contraction.",
+      "definitions": "Rowwise zero sums mean that multiplication by the contracted matrix takes the column vector to zero. Trivial kernel means rank equals the number of columns.",
+      "dependencies": "The rank comparison is the standard finite dimensional equivalence between injectivity and image dimension equal to the column dimension. Lean expresses it by the coordinate kernel test.",
+      "hypotheses": "The retained matrix is over the algebraic closure with at least as many rows as columns. Nonzero is required separately on each contracted axis.",
+      "nonvacuity": "For the zero array a nonzero coefficient family and a nonzero column vector witness failure of the kernel condition. The all length one format with a nonzero entry satisfies it.",
+      "quantifiers": "The right side tests every coefficient family whose vectors are all nonzero, then every column vector. The outer array quantifier applies to the entire biconditional.",
+      "scope_and_credit": "Page twenty-eight asks for a higher dimensional analogue of Lemma Two dot Five. The lemma on pages four and five is the three dimensional precedent credited to Aitken.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0223dde21a24ecd25f73a876fd6e610c732847d5951eb7f7d357a452b838575e",
+  "repository": "lean4human/L4H-20261211-213942-D7DB-KoprowskiLewisBoundaryFormatFullRankCriterion",
+  "reviewer_operation": "site-review-wm4WsE8akcV1Kt4ZaDYQVE0k-QeTDNUpqMVKmEwKXwY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Koprowski and Lewis ask, on page twenty-eight of the February 2026 version, “Is there an analogous version of Lemma 2.5 for higher-dimensional hypermatrices?” The boundary-format definition on page two and the array and slice definition on page three fix the hypotheses. Pages four and five give the three dimensional comparison, whose coefficient field is the algebraic closure on the printed page. All substantive clauses of the frozen formulation are accounted for by the dimensions and entry field, the contraction, the multilinear evaluation, geometric nondegeneracy, and the full column rank biconditional. The later suggestion in the same subsection concerns a separate extension of the maximum shape theorem, and the question about enumeration concerns a separate counting problem.",
+  "source_digest": "c6c5f2302d0ee6962de45e85ed94dc8b75e6d23a94c091a4bc103acc9d5b8c78",
+  "target_id": "proposition"
+}
